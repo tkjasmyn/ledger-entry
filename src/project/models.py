@@ -20,3 +20,6 @@ class LedgerEntryUpdate(SQLModel):
 
 class PromptRequest(SQLModel):
     text: str
+
+class QuestionRequest(SQLModel):
+    question: str

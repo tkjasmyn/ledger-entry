@@ -91,3 +91,27 @@ def delete_entry(session: SessionDep, entry_id: int):
     session.delete(db_entry)
     session.commit()
     return {'message': 'Entry deleted successfully'}
+
+@app.post('/entries/ask')
+def chat_with_ledger(session: SessionDep, request: QuestionRequest):
+    unpaid_entries = session.exec(select(LedgerEntry).where(LedgerEntry.is_paid == False)).all()
+
+    context = ''
+    for unpaid_entry in unpaid_entries:
+        context += f'Customer: {unpaid_entry.customer_name}, Amount: {unpaid_entry.amount}, Description: {unpaid_entry.description}\n'
+
+    completion = client.chat.completions.create(
+        model = 'openai/gpt-oss-120b',
+        messages = [
+            {'role': 'system', 'content': "You are a helpful accounting assistant. "
+            "Use ONLY the provided context to answer the user's question. "
+            "If the answer is not in the context, say "
+            "'I don't have enough data to answer that.'"},
+            {'role': 'user', 'content': 'Here is the data:\n' + context + '\n\nQuestion: ' + request.question}
+        ],
+        temperature=0
+    )
+
+    response: str = completion.choices[0].message.content
+
+    return {'answer': response}
