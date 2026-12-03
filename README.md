@@ -6,7 +6,7 @@ A robust backend REST API built with **Python, FastAPI, and SQLModel** that allo
 
 - **Full CRUD Functionality:** Create, read, update (mark as paid), and delete ledger entries.
 - **Pagination:** Efficient data fetching using `offset` and `limit`.
-- **AI Data Extraction (Groq/Llama 3):** Parses messy natural language inputs (e.g., *"John bought 2 bags of rice for 5000 naira"*) into structured JSON database entries.
+- **AI Data Extraction (Groq/Openai/gpt-oss-120b):** Parses messy natural language inputs (e.g., *"John bought 2 bags of rice for 5000 naira"*) into structured JSON database entries.
 - **Retrieval-Augmented Generation (RAG):** Allows users to ask natural language questions (e.g., *"Who owes me the most money?"*) by retrieving SQL context and injecting it into the LLM prompt.
 - **Strict Data Validation:** Utilizes Pydantic and SQLModel to prevent SQL injection and ensure data integrity.
 
